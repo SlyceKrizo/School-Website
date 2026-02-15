@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Program IPA - ASPIRE International HighSchool</title>
+  <meta name="description" content="Program Peminatan IPA untuk siswa SMA dengan kurikulum nasional plus dan fasilitas laboratorium lengkap">
+  <meta name="keywords" content="program ipa, sains, matematika, fisika, kimia, biologi, sekolah internasional">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* Program IPA Specific Styles */
+    .program-hero {
+      background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+      color: white;
+      padding: 100px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .program-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://plus.unsplash.com/premium_photo-1661432575489-b0400f4fea58?q=80&w=872&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+      opacity: 0.1;
+    }
+    
+    .program-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    
+    .program-stats {
+      display: flex;
+      gap: 30px;
+      margin: 30px 0;
+    }
+    
+    .program-stat {
+      text-align: center;
+    }
+    
+    .program-stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      display: block;
+    }
+    
+    .program-stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .program-content-section {
+      padding: 80px 0;
+    }
+    
+    .program-feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    
+    .program-feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .program-feature-icon {
+      width: 70px;
+      height: 70px;
+      background: #e6f2ff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 30px;
+      color: #2c5282;
+    }
+    
+    .curriculum-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    .curriculum-table th {
+      background: #f8f9fa;
+      padding: 15px;
+      text-align: left;
+      border-bottom: 2px solid #dee2e6;
+    }
+    
+    .curriculum-table td {
+      padding: 15px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    
+    .curriculum-table tr:hover {
+      background: #f8f9fa;
+    }
+    
+    .lab-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .facility-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    
+    .facility-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .facility-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .facility-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .facility-card:hover .facility-image img {
+      transform: scale(1.05);
+    }
+    
+    .facility-content {
+      padding: 20px;
+      background: white;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .program-highlight {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+    }
+    
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .highlight-icon {
+      width: 40px;
+      height: 40px;
+      background: #2c5282;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: white;
+    }
+  </style>
+
+ <!-- Header -->
+  <header class="header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#">ASPIRE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Beranda</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Tentang
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="about.html">Tentang Kami</a></li>
+                <li><a class="dropdown-item" href="admissions.html">Penerimaan</a></li>
+                <li><a class="dropdown-item" href="academics.html">Akademik</a></li>
+                <li><a class="dropdown-item" href="faculty-staff.html">Guru & Staf</a></li>
+                <li><a class="dropdown-item" href="sekolah-fasilitas.html">Kampus & Fasilitas</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="students-life.html">Kehidupan Siswa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html">Berita</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Acara</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="alumni.html">Alumni</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Program
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="program-ipa.html">Program IPA</a></li>
+                <li><a class="dropdown-item" href="program-ips.html">Program IPS</a></li>
+                <li><a class="dropdown-item" href="program-bahasa.html">Program Bahasa</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Program Hero Section -->
+    <section class="program-hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8" data-aos="fade-right">
+            <span class="program-badge">Program Unggulan</span>
+            <h1>Peminatan Ilmu Pengetahuan Alam (IPA)</h1>
+            <p class="lead">Program komprehensif dengan fokus pada penguasaan konsep sains, matematika, dan teknologi untuk persiapan masuk perguruan tinggi terkemuka di bidang kedokteran, teknik, dan sains.</p>
+            
+            <div class="program-stats">
+              <div class="program-stat">
+                <span class="program-stat-number">98%</span>
+                <span class="program-stat-label">Tingkat Kelulusan</span>
+              </div>
+              <div class="program-stat">
+                <span class="program-stat-number">320+</span>
+                <span class="program-stat-label">Siswa Aktif</span>
+              </div>
+              <div class="program-stat">
+                <span class="program-stat-number">85%</span>
+                <span class="program-stat-label">Diterima PTN</span>
+              </div>
+            </div>
+            
+            <div class="action-buttons">
+              <a href="#pendaftaran" class="btn btn-primary">Daftar Sekarang</a>
+              <a href="#kurikulum" class="btn btn-outline-light">Lihat Kurikulum</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Overview Section -->
+    <section class="program-content-section">
+      <div class="container">
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <h2>Mengapa Memilih Program IPA di ASPIRE?</h2>
+            <p>Program IPA di ASPIRE International HighSchool dirancang untuk siswa yang memiliki minat dan bakat dalam bidang sains, teknologi, engineering, dan matematika (STEM). Kami menyediakan lingkungan belajar yang mendorong eksplorasi, inovasi, dan pengembangan pemikiran kritis.</p>
+            
+            <div class="program-highlight">
+              <div class="highlight-item">
+                <div class="highlight-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <div>
+                  <strong>Kurikulum Nasional Plus</strong> dengan pengayaan internasional
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <div>
+                  <strong>Laboratorium lengkap</strong> untuk fisika, kimia, biologi, dan komputer
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <div>
+                  <strong>Bimbingan olimpiade sains</strong> dengan pelatih berpengalaman
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <div>
+                  <strong>Program magang dan penelitian</strong> dengan universitas mitra
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="lab-image">
+              <img src="https://plus.unsplash.com/premium_photo-1661432575489-b0400f4fea58?q=80&w=872&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laboratorium IPA ASPIRE" class="img-fluid">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Features Section -->
+    <section class="program-content-section bg-light">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+            <h2>Keunggulan Program IPA</h2>
+            <p>Program IPA ASPIRE menawarkan berbagai keunggulan untuk mempersiapkan siswa menghadapi tantangan pendidikan tinggi dan karir di bidang sains dan teknologi.</p>
+          </div>
+        </div>
+        
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-motherboard"></i>
+              </div>
+              <h4>Fasilitas Laboratorium Lengkap</h4>
+              <p>Laboratorium fisika, kimia, biologi, dan komputer dengan peralatan terkini untuk mendukung pembelajaran eksperimental.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <h4>Bimbingan Olimpiade Sains</h4>
+              <p>Program khusus untuk persiapan olimpiade sains nasional dan internasional dengan pelatih berpengalaman.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-microscope"></i>
+              </div>
+              <h4>Proyek Penelitian Mandiri</h4>
+              <p>Kesempatan melakukan penelitian ilmiah dengan bimbingan guru dan ahli dari universitas mitra.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-graph-up"></i>
+              </div>
+              <h4>Pengembangan Keterampilan Abad 21</h4>
+              <p>Pembelajaran berfokus pada critical thinking, creativity, collaboration, dan communication skills.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-briefcase"></i>
+              </div>
+              <h4>Program Magang & Kunjungan Industri</h4>
+              <p>Pengalaman langsung di laboratorium penelitian, rumah sakit, dan perusahaan teknologi.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="program-feature-card">
+              <div class="program-feature-icon">
+                <i class="bi bi-globe"></i>
+              </div>
+              <h4>Kurikulum Berstandar Internasional</h4>
+              <p>Kurikulum yang mengintegrasikan standar nasional dengan pendekatan pembelajaran internasional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="kurikulum" class="program-content-section">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+            <h2>Kurikulum Program IPA</h2>
+            <p>Kurikulum Program IPA dirancang untuk memberikan fondasi yang kuat dalam sains dan matematika, sekaligus mengembangkan kemampuan analitis dan pemecahan masalah.</p>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-lg-12" data-aos="fade-up">
+            <div class="table-responsive">
+              <table class="curriculum-table">
+                <thead>
+                  <tr>
+                    <th width="30%">Mata Pelajaran</th>
+                    <th width="25%">Kelas 10</th>
+                    <th width="25%">Kelas 11</th>
+                    <th width="20%">Kelas 12</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Matematika</strong></td>
+                    <td>Matematika Wajib</td>
+                    <td>Matematika Peminatan</td>
+                    <td>Matematika Lanjutan</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fisika</strong></td>
+                    <td>Fisika Dasar</td>
+                    <td>Fisika Lanjutan</td>
+                    <td>Fisika Modern & Terapan</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kimia</strong></td>
+                    <td>Kimia Dasar</td>
+                    <td>Kimia Organik & Anorganik</td>
+                    <td>Kimia Analitik & Fisika</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Biologi</strong></td>
+                    <td>Biologi Sel & Molekuler</td>
+                    <td>Biologi Organisme & Ekologi</td>
+                    <td>Biologi Modern & Bioteknologi</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bahasa Inggris</strong></td>
+                    <td>General English</td>
+                    <td>Academic English</td>
+                    <td>Scientific English</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Teknologi Informasi</strong></td>
+                    <td>Komputer Dasar</td>
+                    <td>Pemrograman & Data Science</td>
+                    <td>AI & Computational Science</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ekstrakurikuler</strong></td>
+                    <td>Klub Sains & Robotik</td>
+                    <td>Olimpiade Sains</td>
+                    <td>Proyek Penelitian</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="program-content-section bg-light">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+            <h2>Fasilitas Pendukung</h2>
+            <p>Program IPA didukung oleh fasilitas lengkap dan modern untuk memastikan pengalaman belajar yang optimal.</p>
+          </div>
+        </div>
+        
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="facility-card">
+              <div class="facility-image">
+                <img src="https://plus.unsplash.com/premium_photo-1676325101955-1089267548d4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laboratorium Kimia">
+              </div>
+              <div class="facility-content">
+                <h4>Laboratorium Kimia</h4>
+                <p>Laboratorium kimia dengan peralatan lengkap untuk eksperimen kimia organik, anorganik, dan analitik.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="facility-card">
+              <div class="facility-image">
+                <img src="https://plus.unsplash.com/premium_photo-1667516544449-55c1636676da?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laboratorium Fisika">
+              </div>
+              <div class="facility-content">
+                <h4>Laboratorium Fisika</h4>
+                <p>Ruang eksperimen fisika dengan alat ukur presisi dan peralatan untuk eksperimen mekanika, optik, dan listrik.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="facility-card">
+              <div class="facility-image">
+                <img src="https://plus.unsplash.com/premium_photo-1661432575489-b0400f4fea58?q=80&w=872&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laboratorium Biologi">
+              </div>
+              <div class="facility-content">
+                <h4>Laboratorium Biologi</h4>
+                <p>Laboratorium biologi dengan mikroskop digital, alat preparasi, dan koleksi spesimen untuk studi biologi seluler dan organisme.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Prospects Section -->
+    <section class="program-content-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right">
+            <h2>Prospek Karir Lulusan</h2>
+            <p>Lulusan Program IPA ASPIRE memiliki peluang karir yang luas di berbagai bidang sains, teknologi, dan kesehatan.</p>
+            
+            <div class="mt-4">
+              <h5>Bidang Kedokteran & Kesehatan</h5>
+              <ul>
+                <li>Dokter dan spesialis</li>
+                <li>Dokter gigi</li>
+                <li>Farmasi</li>
+                <li>Ahli gizi</li>
+                <li>Peneliti medis</li>
+              </ul>
+            </div>
+            
+            <div class="mt-4">
+              <h5>Bidang Teknik & Teknologi</h5>
+              <ul>
+                <li>Teknik sipil, elektro, mesin</li>
+                <li>Teknologi informasi & komputer</li>
+                <li>Robotika & AI</li>
+                <li>Energi terbarukan</li>
+                <li>Biomedical engineering</li>
+              </ul>
+            </div>
+            
+            <div class="mt-4">
+              <h5>Bidang Sains & Penelitian</h5>
+              <ul>
+                <li>Peneliti di lembaga penelitian</li>
+                <li>Ahli kimia, fisika, biologi</li>
+                <li>Environmental scientist</li>
+                <li>Data scientist</li>
+                <li>Ahli forensik</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="program-highlight">
+              <h4 class="text-center mb-4">Universitas Tujuan Lulusan</h4>
+              <div class="row text-center">
+                <div class="col-6 mb-4">
+                  <h5>Dalam Negeri</h5>
+                  <ul class="list-unstyled">
+                    <li>Universitas Indonesia</li>
+                    <li>Institut Teknologi Bandung</li>
+                    <li>Universitas Gadjah Mada</li>
+                    <li>Institut Pertanian Bogor</li>
+                    <li>Universitas Airlangga</li>
+                  </ul>
+                </div>
+                <div class="col-6 mb-4">
+                  <h5>Luar Negeri</h5>
+                  <ul class="list-unstyled">
+                    <li>National University of Singapore</li>
+                    <li>University of Melbourne</li>
+                    <li>University of Tokyo</li>
+                    <li>Delft University of Technology</li>
+                    <li>University of British Columbia</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="pendaftaran" class="cta-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+            <h2>Siap Bergabung dengan Program IPA?</h2>
+            <p class="mb-4">Daftarkan diri Anda sekarang dan mulailah perjalanan menuju karir di bidang sains dan teknologi.</p>
+            <a href="contact.html" class="btn btn-light btn-lg me-3">Hubungi Kami</a>
+            <a href="admissions.html" class="btn btn-outline-light btn-lg">Info Pendaftaran</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">ASPIRE</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Jalan Pendidikan No. 123</p>
+            <p>Jakarta Selatan, 12550</p>
+            <p class="mt-3"><strong>Telepon:</strong> <span>+62 21 5555 8888</span></p>
+            <p><strong>Email:</strong> <span>info@aspire-school.edu</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Tautan Berguna</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="academics.html">Program Akademik</a></li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Program Kami</h4>
+          <ul>
+            <li><a href="program-ipa.html" class="active">Program IPA</a></li>
+            <li><a href="program-ips.html">Program IPS</a></li>
+            <li><a href="program-bahasa.html">Program Bahasa</a></li>
+            <li><a href="extracurricular.html">Ekstrakurikuler</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Layanan Siswa</h4>
+          <ul>
+            <li><a href="admissions.html">Penerimaan Siswa</a></li>
+            <li><a href="scholarship.html">Program Beasiswa</a></li>
+            <li><a href="counseling.html">Konseling</a></li>
+            <li><a href="career-guidance.html">Bimbingan Karir</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dukungan</h4>
+          <ul>
+            <li><a href="contact.html">Hubungi Kami</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="support.html">Bantuan</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Hak Cipta</span> <strong class="px-1 sitename">ASPIRE International HighSchool</strong> <span>Seluruh Hak Dilindungi</span></p>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
